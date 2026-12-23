@@ -1,0 +1,58 @@
+# Colinha UBS — estado e pendências
+
+Última versão: **UBS_TS_v22.html** (23/12/2026; v21 + depuração de textos e funções). Bases anteriores: v21 (abas por queixa, montador de justificativa), v20 (importação de laudo em PDF).
+
+## Decisões já tomadas
+- Exames trazidos (imagem) e laboratoriais do Avaliador entram no **Objetivo**, um por linha (uma linha por área).
+- Data de realização no formato **dd/mm/aa**.
+- CID: sem CID no S; na mesma linha na A; em linha separada no fim das justificativas.
+- Texto sem sexo marcado sai no masculino.
+- Pedido de exames: nada vem marcado; só entra o que for clicado.
+- **Layout (16/12/2026):** protótipos de três colunas rejeitados; manter a estrutura da v13 e só organizar.
+- **S sempre numerado (18/12/2026):** cada queixa/motivo em uma linha "1. Problema: sintomas…". Problemas primeiro (mesma numeração da A e do P), demandas comuns depois. A e P numerados só com 2+ problemas. Pactuação sempre na última linha do P.
+- **Pactuação (18/12/2026):** "Explico o quadro clínico… aceita" só em queixa clínica e exames alterados; demandas administrativas usam "Paciente ciente e de acordo com as orientações".
+- **Atalhos de cópia (21/12/2026):** Alt+1 S · Alt+2 O · Alt+3 A · Alt+4 P · Alt+5 tudo, em qualquer página do hub; selo em cada caixa.
+- **Atestados (22/12/2026):** só os de texto livre (aptidão física e piscina), sem cabeçalho, data, validade, assinatura e carimbo (o e-SUS/CEC gera).
+- **Risco CV (22/12/2026):** PREVENT (SBC 2025) para decisão clínica; ERG/Framingham ao lado para protocolos e LME. Metas SBC 2025: baixo LDL < 115 / não-HDL < 145; intermediário < 100/130; alto < 70/100; muito alto < 50/80; extremo < 40/70.
+- **Rastreio (conferido 22/12/2026):** mamografia 50–74 anos a cada 2 anos; 40–49 sob demanda após orientar riscos/benefícios. Colo do útero: DNA-HPV 25–64 anos, repetir em 5 anos se negativo; citopatológico onde ainda não implantado.
+- **Queixas em abas (23/12/2026):** no S aparece uma queixa por vez, sincronizada com o "Problema ativo" da A/P. Duas queixas do mesmo tipo permitidas. Campo ✏️ de texto livre por queixa. Linha editada à mão fica no lugar (✏️ na aba + "↺ Voltar ao automático").
+- **Justificativa (23/12/2026):** 🧩 montador único em Exames e Encaminhar (diagnósticos/CID, objetivo, dados que sustentam, já realizado na APS, texto livre).
+- **Sem travessão (23/12/2026):** nenhum texto gerado usa "—". Frases principais reescritas (ex.: "Paciente com HAS e DM2. Solicito exames para…"); filtro texto_limpo.js em todas as páginas troca "—" por vírgula ou dois-pontos em tudo que a ferramenta escreve em caixas de texto ou copia. Texto digitado pelo usuário não é alterado; "–" de faixa numérica (20–40 mg) mantido.
+
+## Como gerar versões novas
+- Fontes em /home/claude/v9 (build.sh → build_soap.py + build_hub.py). avaliador.html de origem = Avaliador da v20 (com módulo de laudo/pdf.js) sem as injeções do build (texto_limpo, risco_cv, atalhos).
+- Testes automáticos usados: regressão por função (problemas, Exames, Novo paciente, fichas/interações/TFG, condutas por problema, risco CV/LME, abas de queixa, montador) e teste de estresse de texto (clica todos os chips de todas as abas e procura defeitos: campo em aberto, espaço/pontuação dupla, palavra repetida, travessão, minúscula após ponto).
+
+## v14–v21 — feito
+- v14: barra lateral; "Novo paciente" global; aba Exames reordenada; Avaliador com barra fixa; SOAP orientado por problemas.
+- v15: Avaliador Mulher/Gineco (anticoncepção OMS e TH) e Reumato; fichas lote 1 (30), interações, ajuste renal pela TFG, dose sugerida.
+- v16: S numerado; fichas lote 2 (+27, total 58).
+- v17: revisão de coerência dos modelos e dos chips; 🎯 condutas por problema.
+- v18: atalhos Alt+1…5.
+- v19: 🫀 calculadora de risco CV; 14 modelos novos (total 26); atestados enxutos.
+- v20: cartão 📎 no Avaliador para importar laudo (PDF/texto) com conferência; offline. PDF escaneado não é lido (sem OCR). A avaliar: cortes fixos do Avaliador podem divergir do laudo (T4 livre, ureia). Não guardar laudos com nome de paciente no projeto.
+- v21: abas por queixa; montador de justificativa; contadores das abas zeram ao limpar.
+
+## v22 (23/12/2026) — feito
+- Travessões removidos (ver decisão).
+- Teste de estresse: 6.049 cliques sem erro de programação; 3 defeitos de texto corrigidos (modelos rinite, dislipidemia e obesidade deixavam "{a|b}" no texto). Proteção: modelo que esquecer a opção de um chip não deixa mais escolha em aberto no texto.
+
+## Pendente de revisão do usuário
+- Conteúdo das 58 fichas e regras de interação (fichas_data.js).
+- Textos das condutas por problema (CONDUTAS_PROB em soap_data.js), doses e antibióticos.
+- Textos dos 14 modelos novos da v19.
+
+## Integração com e-SUS (CEC) — em análise
+- Ideia: exames com código SIGTAP ao lado do nome, para achar mais rápido no CEC.
+- Faltam: protocolos municipais de encaminhamento/solicitação e uma captura da busca de exames do CEC.
+
+## Próximos lotes de fichas (sugestão)
+- Saúde mental, tireoide, respiratório, analgésicos/AINE, antibióticos comuns, anticoncepcionais.
+
+## Guardado para depois
+- Grupos menos usados de cada queixa recolhidos em "Mais detalhes".
+- Problemas vindos do O (achado de exame físico/exame alterado sem queixa correspondente).
+- **Publicação:** Cloudflare Pages + login por código no e-mail (Cloudflare Access, grátis até 50 usuários). Manter sem dados de paciente salvos/enviados.
+- Resultado do painel de anticoncepção/TH também na página Saúde da Mulher.
+- Trocar o problema de um chip já marcado sem desmarcar.
+- Salvar modelos próprios (no navegador, sem dados de paciente).
